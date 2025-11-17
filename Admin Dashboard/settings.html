@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings - Forest Monitoring System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans h-screen flex flex-col">
+
+  <!-- Main Content -->
+  <main class="flex-1 p-12 overflow-y-auto relative">
+    <!-- Back Button -->
+    <a href="index.html" class="absolute top-4 left-4 text-xl text-green-600">
+      <span class="font-bold">←</span> Back
+    </a>
+
+    <!-- Top-right Notification & Settings Links -->
+    <div class="absolute top-4 right-4 flex space-x-6">
+      <a href="notification.html" class="flex items-center space-x-3 hover:text-green-800 text-xl px-3 py-2 rounded-lg hover:bg-white">
+        <img src="images/notif.png" alt="Notification" class="w-8 h-8"/>
+      </a>
+      <a href="settings.html" class="flex items-center space-x-3 hover:text-green-800 text-xl px-3 py-2 rounded-lg hover:bg-white">
+        <img src="images/settings.png" alt="Settings" class="w-8 h-8"/>
+      </a>
+    </div>
+
+    <!-- Settings Header -->
+    <h2 class="text-3xl font-bold mb-4">Settings</h2>
+
+    <!-- User Info Section -->
+    <div class="flex items-center mb-6 space-x-4">
+      <img id="profileImage" src="images/default-profile.png" class="h-14 w-14 rounded-full object-cover border shadow">
+      <h3 id="userName" class="text-xl font-semibold">Loading...</h3>
+    </div>
+
+    <!-- Settings Options -->
+    <div class="space-y-3">
+      <a href="account-info.html" class="block bg-gray-50 p-4 rounded-lg flex items-center space-x-4 shadow hover:bg-gray-100">
+        <div class="text-green-600 text-2xl">👤</div>
+        <div>
+          <h4 class="font-semibold">Account Information</h4>
+          <p class="text-sm text-gray-600">Update your profile info</p>
+        </div>
+      </a>
+
+      <a href="change-password.html" class="block bg-gray-50 p-4 rounded-lg flex items-center space-x-4 shadow hover:bg-gray-100">
+        <div class="text-yellow-600 text-2xl">🔒</div>
+        <div>
+          <h4 class="font-semibold">Change Password</h4>
+          <p class="text-sm text-gray-600">Update your password</p>
+        </div>
+      </a>
+
+      <a href="privacy-settings.html" class="block bg-gray-50 p-4 rounded-lg flex items-center space-x-4 shadow hover:bg-gray-100">
+        <div class="text-gray-700 text-2xl">⚙️</div>
+        <div>
+          <h4 class="font-semibold">Privacy Setting</h4>
+          <p class="text-sm text-gray-600">Control your privacy preferences</p>
+        </div>
+      </a>
+
+      <a href="login.html" onclick="logout()" class="block bg-gray-50 p-4 rounded-lg flex items-center space-x-4 shadow hover:bg-gray-100">
+        <div class="text-red-600 text-2xl">🚪</div>
+        <div>
+          <h4 class="font-semibold">Logout</h4>
+          <p class="text-sm text-gray-600">Security sign out</p>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const name = localStorage.getItem("loggedInUser") || "Unknown User";
+    const profilePic = localStorage.getItem("loggedInUserPicture");
+
+    document.getElementById("userName").textContent = name;
+
+    if (profilePic) {
+      document.getElementById("profileImage").src = profilePic;
+    }
+
+    function logout() {
+      localStorage.clear(); // Clears all user data
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

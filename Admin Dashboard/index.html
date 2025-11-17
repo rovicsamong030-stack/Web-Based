@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admission Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* --- Sidebar adjustments --- */
+    .sidebar {
+      width: 250px;
+      background: #e2f0eb;
+      min-height: 100vh;
+      padding: 20px 10px;
+      box-sizing: border-box;
+    }
+
+    .sidebar .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .sidebar .logo-container .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .sidebar .logo-text {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .sidebar .nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar .nav-links li {
+      margin-bottom: 12px; /* spacing between menu items */
+    }
+
+    .sidebar .nav-links li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #111;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    .sidebar .nav-links li.active a,
+    .sidebar .nav-links a:hover {
+      background: #e2f0eb;
+      color: #1b8b63;
+    }
+
+    /* --- Main content --- */
+    .main-content {
+      margin-left: 270px;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .tabs-header .tab { 
+      cursor:pointer; 
+      padding:8px 10px; 
+      display:inline-block; 
+    }
+
+    .tabs-header .tab.active { 
+      border-bottom:3px solid #1b8b63; 
+      color:#1b8b63; 
+    }
+
+    .status { 
+      display:inline-block; 
+      padding:6px 12px; 
+      border-radius:999px; 
+      font-weight:700; 
+      font-size:13px; 
+    }
+    .status.pending { background:#fff6d6; color:#8a6b00; }
+    .status.approved { background:#dff7ea; color:#0a6b3a; }
+    .status.rejected { background:#ffd6d6; color:#9b2b2b; }
+
+    .detail-box{ 
+      margin-top:14px; 
+      background:#fff; 
+      border-radius:8px; 
+      padding:12px; 
+      box-shadow:0 6px 18px rgba(0,0,0,0.04); 
+    }
+
+    .detail-grid{ 
+      display:flex; 
+      gap:12px; 
+      flex-wrap:wrap; 
+    }
+    .detail-item{ flex:1 1 200px; min-width:200px; }
+    .actions-small{ display:flex; gap:8px; margin-top:8px; }
+    .btn { padding:8px 12px; border-radius:6px; cursor:pointer; border:0; font-weight:700; }
+    .btn.delete { background:#e74c3c; color:#fff; }
+    .btn.select { background:#2d9b6a; color:#fff; }
+    tr.selected td{ background: rgba(27,139,99,0.06); }
+
+    @media (max-width:900px){ .detail-grid{ flex-direction:column; } }
+
+    /* Filter dropdown (shown only on 'Other Applicants') */
+    .filter-row{ margin:12px 0; display:flex; align-items:center; gap:10px; }
+    .filter-row label{ font-weight:700; color:#2d9b6a; font-size:14px; }
+    .filter-row select{ padding:8px 10px; border-radius:8px; border:1px solid rgba(0,0,0,0.08); background:#fff }
+
+    table { width: 100%; border-collapse: collapse; margin-top:10px; }
+    th, td { padding: 8px 10px; text-align:left; border-bottom:1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo-container">
+      <img src="images/logo.jpg" alt="System Logo" class="logo" />
+      <span class="logo-text">WEB-BASED FOREST MONITORING AND PERMITTING SYSTEM</span>
+    </div> 
+    <ul class="nav-links">
+      <li class="active"><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="qualified.html"><i class="fas fa-user-check"></i> Applicant Qualified</a></li>
+      <li><a href="review.html"><i class="fas fa-users"></i> Application Review</a></li>
+      <li><a href="notification.html"><i class="fas fa-bell"></i> Notification</a></li>
+      <li><a href="report.html"><i class="fas fa-chart-bar"></i> Report</a></li>
+      <li><a href="setting.html"><i class="fas fa-cog"></i> Setting</a></li>
+      
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Admission Dashboard</h1>
+      <i class="fas fa-user-circle fa-2x"></i>
+    </div>
+
+    <div class="tabs-header" id="tabsHeader">
+      <div class="tab aligned-tab active" data-tab="tree">Tree Applicants</div>
+      <div class="tab aligned-tab" data-tab="chainsaw">Chainsaw Application</div>
+      <div class="tab aligned-tab" data-tab="other">Other Applicants</div>
+    </div>
+
+    <div id="filterRow" class="filter-row" style="display:none;">
+      <label for="otherFilter">Show:</label>
+      <select id="otherFilter" aria-label="Filter other applicants">
+        <option value="all">All</option>
+        <option value="Tree Cutting">Tree Cutting</option>
+        <option value="Tree Registration">Tree Registration</option>
+      </select>
+    </div>
+
+    <table id="appTable">
+      <thead>
+        <tr>
+          <th>Applicant Name</th>
+          <th>Application Type</th>
+          <th>Date Submitted</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="detailBox" class="detail-box" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div id="detailName" style="font-weight:800;font-size:18px;">Name</div>
+          <div id="detailType" class="muted" style="margin-top:6px;color:#2d9b6a;font-size:13px;"></div>
+        </div>
+        <div>
+          <span id="detailStatus" class="status">Status</span>
+        </div>
+      </div>
+
+      <div class="detail-grid" style="margin-top:12px;">
+        <div class="detail-item">
+          <div style="font-weight:700">Address</div>
+          <div id="detailAddress" class="muted">-</div>
+        </div>
+        <div class="detail-item">
+          <div style="font-weight:700">Contact</div>
+          <div id="detailContact" class="muted">-</div>
+        </div>
+        <div class="detail-item">
+          <div style="font-weight:700">Purpose</div>
+          <div id="detailPurpose" class="muted">-</div>
+        </div>
+        <div class="detail-item">
+          <div style="font-weight:700">Permit No.</div>
+          <div id="detailPermit" class="muted">-</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div style="font-weight:700">Notes / Reviewer Remarks</div>
+        <div id="detailNotes" class="muted">-</div>
+      </div>
+
+      <div class="actions-small">
+        <button id="selectBtn" class="btn select">Select</button>
+        <button id="deleteBtn" class="btn delete">Delete Applicant</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      tree: [
+        {id:1,name:"Susan Davis",type:"Tree Application",date:"30 Apr, 2024",status:"Pending",
+          address:"Blk 5, Brgy. Casiawan", contact:"09171234567", purpose:"Pruning and transplanting", permitNo:"T-2024-001", notes:"Site needs inspection."},
+        {id:2,name:"Robert Wilson",type:"Tree Application",date:"31 Apr, 2024",status:"Approved",
+          address:"Poblacion, Caibiran", contact:"09178889999", purpose:"Harvesting timber", permitNo:"T-2024-002", notes:"Approved."}
+      ],
+      chainsaw: [
+        {id:101,name:"Antonio Marquez",type:"Chainsaw Permit",date:"10 May, 2025",status:"Pending",
+          address:"Sitio Lawa", contact:"09171230001", purpose:"Cutting dead tree for safety", permitNo:"C-2025-045", notes:"Awaiting barangay clearance."},
+        {id:102,name:"Maria Santos",type:"Chainsaw Permit",date:"02 Jun, 2025",status:"Approved",
+          address:"Brgy. Centro", contact:"09171230002", purpose:"Collecting firewood - livelihood", permitNo:"C-2025-046", notes:"Approved with conditions."}
+      ],
+      other: [
+        {id:201,name:"Jose Delgado",type:"Tree Cutting",date:"22 Mar, 2025",status:"Rejected",
+          address:"Barangay Gala", contact:"09171237777", purpose:"Tree Cutting in private land", permitNo:"O-2025-011", notes:"Overlap with protected area."},
+        {id:202,name:"Liza Cruz",type:"Tree Registration",date:"12 Feb, 2024",status:"Pending",
+          address:"Purok 3", contact:"09171234444", purpose:"Register tree ownership", permitNo:"O-2024-009", notes:"Need proof of ownership."},
+        {id:203,name:"Ramon Perez",type:"Land Use Permit",date:"04 Jan, 2025",status:"Pending",
+          address:"Sitio Baybay", contact:"09170009999", purpose:"Small-scale farming", permitNo:"O-2025-015", notes:"Requires environmental assessment."},
+        {id:204,name:"Ella Torres",type:"Transport Permit",date:"15 Nov, 2024",status:"Approved",
+          address:"Brgy. Poblacion", contact:"09171230012", purpose:"Transporting lumber", permitNo:"O-2024-102", notes:"Approved with weight limit."}
+      ]
+    };
+
+    let activeTab = 'tree';
+    let selectedRowId = null;
+    let otherFilter = 'all';
+
+    const tbody = document.querySelector('#appTable tbody');
+    const tabs = document.querySelectorAll('.tabs-header .tab');
+    const detailBox = document.getElementById('detailBox');
+    const detailName = document.getElementById('detailName');
+    const detailType = document.getElementById('detailType');
+    const detailStatus = document.getElementById('detailStatus');
+    const detailAddress = document.getElementById('detailAddress');
+    const detailContact = document.getElementById('detailContact');
+    const detailPurpose = document.getElementById('detailPurpose');
+    const detailPermit = document.getElementById('detailPermit');
+    const detailNotes = document.getElementById('detailNotes');
+    const selectBtn = document.getElementById('selectBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+    const filterRow = document.getElementById('filterRow');
+    const otherFilterSelect = document.getElementById('otherFilter');
+
+    function renderTable(){
+      tbody.innerHTML = '';
+      let arr = data[activeTab] || [];
+      if(activeTab === 'other' && otherFilter !== 'all'){
+        arr = arr.filter(x => x.type === otherFilter);
+      }
+      if(arr.length === 0){
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;color:#666">Walang applicants</td></tr>';
+        detailBox.style.display = 'none';
+        selectedRowId = null;
+        return;
+      }
+      for(const item of arr){
+        const tr = document.createElement('tr');
+        tr.dataset.id = item.id;
+        tr.innerHTML = `
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.type)}</td>
+          <td>${escapeHtml(item.date)}</td>
+          <td><span class="status ${item.status.toLowerCase()}">${escapeHtml(item.status)}</span></td>
+        `;
+        tr.addEventListener('click', ()=> onRowClick(item.id));
+        tbody.appendChild(tr);
+      }
+      selectedRowId = null;
+      detailBox.style.display = 'none';
+    }
+
+    function onRowClick(id){
+      document.querySelectorAll('#appTable tbody tr').forEach(tr=>tr.classList.remove('selected'));
+      const tr = Array.from(document.querySelectorAll('#appTable tbody tr')).find(r=>r.dataset.id == id);
+      if(tr) tr.classList.add('selected');
+      selectedRowId = id;
+      const arr = (data[activeTab] || []).filter(it => {
+        if(activeTab !== 'other') return true;
+        if(otherFilter === 'all') return true;
+        return it.type === otherFilter;
+      });
+      const item = arr.find(x=>x.id == id);
+      if(item) showDetail(item);
+    }
+
+    function showDetail(item){
+      detailBox.style.display = 'block';
+      detailName.textContent = item.name;
+      detailType.textContent = item.type + ' • ' + item.date;
+      detailStatus.textContent = item.status;
+      detailStatus.className = 'status ' + item.status.toLowerCase();
+      detailAddress.textContent = item.address || '-';
+      detailContact.textContent = item.contact || '-';
+      detailPurpose.textContent = item.purpose || '-';
+      detailPermit.textContent = item.permitNo || '-';
+      detailNotes.textContent = item.notes || '-';
+    }
+
+    function escapeHtml(s){ return String(s || '').replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]}); }
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x=>x.classList.remove('active'));
+        t.classList.add('active');
+        activeTab = t.dataset.tab;
+        filterRow.style.display = (activeTab === 'other') ? 'flex' : 'none';
+        renderTable();
+      });
+    });
+
+    otherFilterSelect.addEventListener('change', ()=>{
+      otherFilter = otherFilterSelect.value;
+      renderTable();
+    });
+
+    selectBtn.addEventListener('click', ()=>{
+      if(!selectedRowId){ alert('Pumili muna ng applicant sa list.'); return; }
+      const arr = data[activeTab] || [];
+      const item = arr.find(x=>x.id == selectedRowId);
+      if(!item) return alert('Applicant not found.');
+      alert(`Selected: ${item.name} (${item.type})`);
+    });
+
+    deleteBtn.addEventListener('click', ()=>{
+      if(!selectedRowId){ alert('Pumili muna ng applicant para tanggalin.'); return; }
+      const arr = data[activeTab] || [];
+      const idx = arr.findIndex(x=>x.id == selectedRowId);
+      if(idx === -1) return alert('Applicant not found in main data.');
+      if(!confirm('Sigurado ka na gusto mong tanggalin ang applicant na ito?')) return;
+      arr.splice(idx,1);
+      renderTable();
+      alert('Applicant removed (local). I-update ang server kung gusto mong permanenteng tanggalin ito.');
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

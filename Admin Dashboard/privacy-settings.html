@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Settings - Forest Monitoring System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-6">
+
+  <!-- Back Button -->
+  <a href="settings.html" class="absolute top-4 left-4 text-xl text-green-600">
+    <span class="font-bold">←</span> Back
+  </a>
+
+  <div class="w-full max-w-3xl bg-white p-8 rounded-lg shadow-lg mt-16">
+    <h2 class="text-2xl font-bold text-green-700 mb-6">Privacy Settings</h2>
+
+    <div class="space-y-6">
+      <!-- Language Setting -->
+      <div>
+        <label class="block font-semibold mb-1">Language</label>
+        <select id="language" class="w-full border border-gray-300 rounded px-4 py-2">
+          <option value="en">English (Default)</option>
+          <option value="tl">Filipino</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+        </select>
+      </div>
+
+      <!-- Who Can See Your Profile -->
+      <div>
+        <label class="block font-semibold mb-1">Who can see your profile?</label>
+        <select id="profileVisibility" class="w-full border border-gray-300 rounded px-4 py-2">
+          <option value="public">Public</option>
+          <option value="friends">Friends Only</option>
+          <option value="private">Only Me</option>
+        </select>
+      </div>
+
+      <!-- Who Can Message You -->
+      <div>
+        <label class="block font-semibold mb-1">Who can message you?</label>
+        <select id="messagePermission" class="w-full border border-gray-300 rounded px-4 py-2">
+          <option value="everyone">Everyone</option>
+          <option value="friends">Friends Only</option>
+          <option value="noone">No One</option>
+        </select>
+      </div>
+
+      <!-- Nickname Setting -->
+      <div>
+        <label class="block font-semibold mb-1">Nickname</label>
+        <input type="text" id="nickname" class="w-full border border-gray-300 rounded px-4 py-2" placeholder="Enter new nickname" />
+      </div>
+
+      <!-- Brightness Setting -->
+      <div>
+        <label class="block font-semibold mb-1">Adjust Brightness</label>
+        <input type="range" id="brightnessSlider" min="0" max="200" value="100" class="w-full"/>
+        <p id="brightnessValue" class="text-sm text-gray-600">100%</p>
+      </div>
+
+      <!-- Font Size Setting -->
+      <div>
+        <label class="block font-semibold mb-1">Font Size</label>
+        <input type="range" id="fontSizeSlider" min="12" max="24" value="16" class="w-full"/>
+        <p id="fontSizeValue" class="text-sm text-gray-600">16px</p>
+      </div>
+
+      <!-- Location Sharing -->
+      <div class="flex justify-between items-center">
+        <div>
+          <h4 class="font-semibold">Share your location</h4>
+          <p class="text-sm text-gray-500">Allow the system to use your location for tracking permits</p>
+        </div>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="shareLocation" class="sr-only peer">
+          <div class="w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-600 relative transition-all">
+            <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-all peer-checked:translate-x-5"></div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Show Online Status -->
+      <div class="flex justify-between items-center">
+        <div>
+          <h4 class="font-semibold">Show your online status</h4>
+          <p class="text-sm text-gray-500">Let others know when you’re active</p>
+        </div>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="onlineStatus" class="sr-only peer">
+          <div class="w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-600 relative transition-all">
+            <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-all peer-checked:translate-x-5"></div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Save Button -->
+      <div class="text-right pt-4">
+        <button onclick="savePrivacySettings()" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+          Save Preferences
+        </button>
+        <p id="saveMsg" class="text-green-600 text-sm mt-2 hidden">✅ Preferences saved successfully!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load settings
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("language").value = localStorage.getItem("language") || "en";
+      document.getElementById("profileVisibility").value = localStorage.getItem("profileVisibility") || "public";
+      document.getElementById("messagePermission").value = localStorage.getItem("messagePermission") || "everyone";
+      document.getElementById("shareLocation").checked = localStorage.getItem("shareLocation") === "true";
+      document.getElementById("onlineStatus").checked = localStorage.getItem("onlineStatus") === "true";
+
+      // Load Nickname, Brightness, and Font Size
+      document.getElementById("nickname").value = localStorage.getItem("nickname") || "";
+      document.getElementById("brightnessSlider").value = localStorage.getItem("brightness") || 100;
+      document.getElementById("fontSizeSlider").value = localStorage.getItem("fontSize") || 16;
+
+      // Update initial values
+      updateBrightnessValue();
+      updateFontSizeValue();
+
+      // Load notifications on page load
+      loadNotifications();
+    });
+
+    // Function to add a notification to the list
+    function addNotification(message) {
+      let notifications = JSON.parse(localStorage.getItem("userNotifications")) || [];
+      notifications.push(message);
+      localStorage.setItem("userNotifications", JSON.stringify(notifications));
+      loadNotifications();  // Refresh notifications on the page
+    }
+
+    // Load notifications and update the notification count
+    function loadNotifications() {
+      const notificationList = document.getElementById("notificationList");
+      const notificationCount = document.getElementById("notificationCount");
+
+      let notifications = JSON.parse(localStorage.getItem("userNotifications")) || [];
+      notificationCount.textContent = notifications.length;  // Update notification count
+
+      // Clear any previous notifications
+      notificationList.innerHTML = '';
+
+      // Show each notification
+      notifications.forEach(notif => {
+        const div = document.createElement("div");
+        div.className = "bg-white p-4 rounded-lg shadow flex items-start space-x-4";
+        div.innerHTML = `  
+          <div class="text-green-600 text-2xl">🔔</div>
+          <div>
+            <p class="text-gray-700">${notif}</p>
+            <p class="text-sm text-gray-400">Just now</p>
+          </div>
+        `;
+        notificationList.appendChild(div);
+      });
+    }
+
+    // Save settings function
+    function savePrivacySettings() {
+      const nickname = document.getElementById("nickname").value;
+      const language = document.getElementById("language").value;
+      const profileVisibility = document.getElementById("profileVisibility").value;
+      const messagePermission = document.getElementById("messagePermission").value;
+      const shareLocation = document.getElementById("shareLocation").checked;
+      const onlineStatus = document.getElementById("onlineStatus").checked;
+      const brightness = document.getElementById("brightnessSlider").value;
+      const fontSize = document.getElementById("fontSizeSlider").value;
+
+      // Save updated preferences to localStorage
+      localStorage.setItem("nickname", nickname);
+      localStorage.setItem("language", language);
+      localStorage.setItem("profileVisibility", profileVisibility);
+      localStorage.setItem("messagePermission", messagePermission);
+      localStorage.setItem("shareLocation", shareLocation);
+      localStorage.setItem("onlineStatus", onlineStatus);
+      localStorage.setItem("brightness", brightness);
+      localStorage.setItem("fontSize", fontSize);
+
+      // Notify user of successful update
+      addNotification(`✅ Your nickname has been updated to "${nickname}"`);
+
+      // Display success message
+      const msg = document.getElementById("saveMsg");
+      msg.classList.remove("hidden");
+
+      // Redirect to settings.html after 2 seconds
+      setTimeout(() => {
+        window.location.href = "settings.html";
+      }, 2000);
+    }
+
+    // Brightness Adjustment
+    document.getElementById("brightnessSlider").addEventListener("input", function() {
+      updateBrightnessValue();
+    });
+
+    function updateBrightnessValue() {
+      const brightnessValue = document.getElementById("brightnessSlider").value;
+      document.getElementById("brightnessValue").textContent = `${brightnessValue}%`;
+      document.body.style.filter = `brightness(${brightnessValue}%)`;
+    }
+
+    // Font Size Adjustment
+    document.getElementById("fontSizeSlider").addEventListener("input", function() {
+      updateFontSizeValue();
+    });
+
+    function updateFontSizeValue() {
+      const fontSizeValue = document.getElementById("fontSizeSlider").value;
+      document.getElementById("fontSizeValue").textContent = `${fontSizeValue}px`;
+      document.body.style.fontSize = `${fontSizeValue}px`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Applicant Qualified</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* --- Sidebar adjustments --- */
+    .sidebar {
+      width: 250px;
+      background: #e2f0eb;
+      min-height: 100vh;
+      padding: 20px 10px;
+      box-sizing: border-box;
+    }
+
+    .sidebar .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .sidebar .logo-container .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .sidebar .logo-text {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .sidebar .nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar .nav-links li {
+      margin-bottom: 12px; /* spacing between menu items */
+    }
+
+    .sidebar .nav-links li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #111;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    .sidebar .nav-links li.active a,
+    .sidebar .nav-links a:hover {
+      background: #e2f0eb;
+      color: #1b8b63;
+    }
+
+    /* --- Main content --- */
+    .main-content {
+      margin-left: 270px;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #f3f6f7;
+      font-weight: 700;
+    }
+
+    tr:hover {
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo-container">
+      <img src="images/logo.jpg" alt="System Logo" class="logo" />
+      <span class="logo-text">WEB-BASED FOREST MONITORING AND PERMITTING SYSTEM</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li class="active"><a href="qualified.html"><i class="fas fa-user-check"></i> Applicant Qualified</a></li>
+      <li><a href="review.html"><i class="fas fa-users"></i> Application Review</a></li>
+      <li><a href="notification.html"><i class="fas fa-bell"></i> Notification</a></li>
+      <li><a href="report.html"><i class="fas fa-chart-bar"></i> Report</a></li>
+      <li><a href="setting.html"><i class="fas fa-cog"></i> Setting</a></li>
+     
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Applicant Qualified</h1>
+      <i class="fas fa-user-circle fa-2x"></i>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Application Type</th>
+          <th>Qualified Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Angelica Reyes</td>
+          <td>Chainsaw Permit</td>
+          <td>June 14, 2024</td>
+        </tr>
+        <tr>
+          <td>Fernando Cruz</td>
+          <td>Tree Cutting</td>
+          <td>July 3, 2025</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

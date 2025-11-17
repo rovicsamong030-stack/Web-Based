@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - WEB-BASED FOREST MONITORING</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; display:flex; }
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #e2f0eb;
+      min-height:100vh;
+      padding:20px 15px;
+      box-sizing:border-box;
+    }
+    .logo-container { display:flex; align-items:center; gap:10px; margin-bottom:30px; }
+    .logo { width:50px; height:50px; border-radius:6px; object-fit:cover; }
+    .logo-text { font-weight:700; font-size:13px; line-height:1.2; }
+    .nav-links { list-style:none; padding:0; margin:0; }
+    .nav-links li { margin-bottom:12px; }
+    .nav-links li:last-child { margin-bottom:0; }
+    .nav-links a {
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none; color:#111;
+      padding:10px 12px; border-radius:6px;
+      font-size:15px; transition: all 0.2s;
+    }
+    .nav-links li.active a,
+    .nav-links a:hover { background:#e2f0eb; color:#1b8b63; }
+
+    /* Main Content */
+    .main-content { flex:1; padding:20px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    h1 { margin:0; font-size:22px; }
+
+    /* Notification cards */
+    .notification-container { display:flex; flex-direction:column; gap:12px; }
+    .notification-card {
+      display:flex; align-items:center; gap:12px;
+      background:#fff; padding:12px; border-radius:8px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05); cursor:pointer;
+      transition: all 0.2s;
+    }
+    .notification-card:hover { background:#e2f0eb; }
+    .notification-card i { font-size:24px; width:30px; text-align:center; }
+    .text-green { color:#1b8b63; }
+    .text-red { color:#e74c3c; }
+    .text-blue { color:#3498db; }
+
+    .notification-text p { margin:0; font-weight:700; }
+    .notification-text span { font-size:13px; color:#555; }
+
+    /* Detail panel */
+    .detail-box{ margin-top:14px; background:#fff; border-radius:8px; padding:12px; box-shadow:0 6px 18px rgba(0,0,0,0.04); display:none; }
+    .detail-grid{ display:flex; gap:12px; flex-wrap:wrap; }
+    .detail-item{ flex:1 1 200px; min-width:200px; }
+    .status { display:inline-block; padding:6px 12px; border-radius:999px; font-weight:700; font-size:13px; }
+    .status.pending { background:#fff6d6; color:#8a6b00; }
+    .status.approved { background:#dff7ea; color:#0a6b3a; }
+    .status.rejected { background:#ffd6d6; color:#9b2b2b; }
+
+    .actions-small{ display:flex; gap:8px; margin-top:8px; }
+    .btn { padding:8px 12px; border-radius:6px; cursor:pointer; border:0; font-weight:700; }
+    .btn.delete { background:#e74c3c; color:#fff; }
+    .btn.select { background:#2d9b6a; color:#fff; }
+
+    @media (max-width:900px){ .detail-grid{ flex-direction:column; } }
+
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-container">
+      <img src="images/logo.jpg" class="logo" alt="Logo">
+      <span class="logo-text">WEB-BASED FOREST MONITORING</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="qualified.html"><i class="fas fa-user-check"></i> Applicant Qualified</a></li>
+      <li><a href="review.html"><i class="fas fa-users"></i> Application Review</a></li>
+      <li class="active"><a href="notification.html"><i class="fas fa-bell"></i> Notification</a></li>
+      <li><a href="report.html"><i class="fas fa-chart-bar"></i> Report</a></li>
+      <li><a href="setting.html"><i class="fas fa-cog"></i> Setting</a></li>
+      <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <h1>Notifications</h1>
+      <i class="fas fa-user-circle fa-2x"></i>
+    </div>
+
+    <div class="notification-container" id="notificationContainer">
+      <!-- Notifications will be injected here -->
+    </div>
+
+    <div id="detailBox" class="detail-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div id="detailTitle" style="font-weight:800;font-size:18px;">Title</div>
+          <div id="detailTime" style="margin-top:6px;color:#2d9b6a;font-size:13px;"></div>
+        </div>
+        <div>
+          <span id="detailStatus" class="status">Status</span>
+        </div>
+      </div>
+      <div class="detail-grid" style="margin-top:12px;">
+        <div class="detail-item">
+          <div style="font-weight:700">Description</div>
+          <div id="detailDesc" class="muted">-</div>
+        </div>
+        <div class="detail-item">
+          <div style="font-weight:700">Location / Zone</div>
+          <div id="detailLocation" class="muted">-</div>
+        </div>
+      </div>
+
+      <div class="actions-small">
+        <button id="selectBtn" class="btn select">Mark as Read</button>
+        <button id="deleteBtn" class="btn delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const notifications = [
+      {id:1, title:"New Chainsaw Permit Submitted", desc:"A new chainsaw permit has been submitted by the applicant.", time:"July 22, 2025 – 2 mins ago", location:"Brgy. Casiawan", status:"Pending", icon:"fa-tree", color:"text-green"},
+      {id:2, title:"Unauthorized Logging Detected in Zone B", desc:"Illegal logging activity detected in Zone B. Immediate action required.", time:"July 22, 2025 – 15 mins ago", location:"Zone B", status:"Rejected", icon:"fa-exclamation-triangle", color:"text-red"},
+      {id:3, title:"New Report Available", desc:"Monthly forest monitoring report is available for review.", time:"July 21, 2025 – 1 day ago", location:"Main Office", status:"Approved", icon:"fa-file-alt", color:"text-blue"}
+    ];
+
+    const container = document.getElementById('notificationContainer');
+    const detailBox = document.getElementById('detailBox');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailTime = document.getElementById('detailTime');
+    const detailStatus = document.getElementById('detailStatus');
+    const detailDesc = document.getElementById('detailDesc');
+    const detailLocation = document.getElementById('detailLocation');
+
+    function renderNotifications(){
+      container.innerHTML = '';
+      notifications.forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'notification-card';
+        card.innerHTML = `<i class="fas ${n.icon} ${n.color}"></i>
+                          <div class="notification-text">
+                            <p>${n.title}</p>
+                            <span>${n.time}</span>
+                          </div>`;
+        card.addEventListener('click', ()=> showDetail(n));
+        container.appendChild(card);
+      });
+    }
+
+    function showDetail(n){
+      detailBox.style.display = 'block';
+      detailTitle.textContent = n.title;
+      detailTime.textContent = n.time;
+      detailStatus.textContent = n.status;
+      detailStatus.className = 'status ' + n.status.toLowerCase();
+      detailDesc.textContent = n.desc;
+      detailLocation.textContent = n.location;
+    }
+
+    document.getElementById('selectBtn').addEventListener('click', ()=>{
+      if(!detailBox.style.display || detailBox.style.display === 'none'){ alert('Pumili muna ng notification.'); return; }
+      alert('Notification marked as read (local).');
+      detailBox.style.display='none';
+    });
+
+    document.getElementById('deleteBtn').addEventListener('click', ()=>{
+      if(!detailBox.style.display || detailBox.style.display === 'none'){ alert('Pumili muna ng notification.'); return; }
+      if(confirm('Sigurado ka bang gusto mong i-delete ang notification na ito?')){
+        const index = notifications.findIndex(x=>x.title===detailTitle.textContent);
+        if(index!==-1) notifications.splice(index,1);
+        renderNotifications();
+        detailBox.style.display='none';
+      }
+    });
+
+    renderNotifications();
+  </script>
+</body>
+</html>
+
