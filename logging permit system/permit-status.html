@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Permit Status - Forest Monitoring System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-72 bg-green-100 p-6 flex flex-col md:flex-none md:w-72">
+    <div class="flex items-center space-x-2 mb-10">
+      <img src="images/img2.jpeg" alt="Logo" class="w-14 h-14 mr-3 rounded-full border-2 border-white shadow-md">
+      <h1 class="text-sm font-bold leading-tight">
+        WEB-BASED FOREST MONITORING AND PERMITTING SYSTEM
+      </h1>
+    </div>
+
+    <nav class="flex flex-col space-y-3 text-lg p-2"> <!-- Reduced padding for moderate spacing -->
+      <a href="index.html" class="flex items-center space-x-3 hover:text-green-800 text-xl p-3 rounded-lg">
+        <img src="images/dash.png" alt="Dashboard" class="w-8 h-8"/><span>Dashboard</span>
+      </a>
+      <a href="tree-registration.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/treee.png" alt="Tree Registration" class="w-8 h-8"/><span>Tree Registration</span>
+      </a>
+      <a href="chainsaw-registration.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/Chain.png" alt="Chainsaw Registration" class="w-8 h-8"/><span>Chainsaw Registration</span>
+      </a>
+      <a href="tree-cutting-permit.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/cutting permit.png" alt="Tree Cutting Permit" class="w-8 h-8"/><span>Tree Cutting Permit</span>
+      </a>
+      <a href="upload-requirements.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/upload.png" alt="Upload Requirements" class="w-8 h-8"/><span>Upload Requirements</span>
+      </a>
+      <a href="permit-status.html" class="flex items-center space-x-3 text-green-900 font-bold bg-white px-3 py-2 text-xl rounded-lg">
+        <img src="images/status.png" alt="Permit Status" class="w-8 h-8"/><span>Permit Status</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 md:p-12 overflow-y-auto flex flex-col items-center">
+    <h2 class="text-3xl font-bold mb-6">Permit Status</h2>
+
+    <div class="bg-white w-full max-w-4xl p-6 rounded-lg shadow-md">
+      <table class="w-full table-auto text-sm md:text-base">
+        <thead>
+          <tr class="text-left bg-green-100">
+            <th class="p-3">Permit Type</th>
+            <th class="p-3">Application ID</th>
+            <th class="p-3">Date Submitted</th>
+            <th class="p-3">Status</th>
+          </tr>
+        </thead>
+        <tbody id="permitTableBody" class="text-gray-700">
+          <!-- Data will be injected here -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const user = localStorage.getItem("loggedInUser");
+    if (!user) {
+      window.location.href = "login.html";
+    }
+
+    // Sample permit data with initial status set to "Pending"
+    const samplePermits = [
+      {
+        type: "Tree Cutting Permit",
+        id: "TC-2025-001",
+        date: "2025-07-15",
+        status: "⏳ Pending" // Initially, status is Pending
+      },
+      {
+        type: "Chainsaw Registration",
+        id: "CS-2025-023",
+        date: "2025-07-16",
+        status: "⏳ Pending" // Initially, status is Pending
+      },
+      {
+        type: "Tree Cutting Permit",
+        id: "TC-2025-010",
+        date: "2025-07-01",
+        status: "⏳ Pending" // Initially, status is Pending
+      }
+    ];
+
+    // Injecting the permit data into the table dynamically
+    const tbody = document.getElementById("permitTableBody");
+
+    samplePermits.forEach(permit => {
+      const row = document.createElement("tr");
+      row.className = "border-b";
+      row.innerHTML = `
+        <td class="p-3">${permit.type}</td>
+        <td class="p-3">${permit.id}</td>
+        <td class="p-3">${permit.date}</td>
+        <td class="p-3 font-semibold">${permit.status}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+</body>
+</html>

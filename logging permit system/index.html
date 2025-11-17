@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Forest Monitoring System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-72 bg-green-100 p-8 flex flex-col space-y-6">
+      <div class="flex items-center space-x-2 mb-10">
+        <img src="images/img2.jpeg" alt="Logo" class="w-14 h-14 mr-3 rounded-full border-2 border-white shadow-md">
+        <h1 class="text-sm font-bold leading-tight">
+          WEB-BASED FOREST MONITORING AND PERMITTING SYSTEM
+        </h1>
+      </div>
+      <!-- Navigation -->
+      <nav class="flex flex-col space-y-3 text-lg">
+        <a href="#" class="flex items-center space-x-3 text-green-900 font-bold bg-white px-3 py-2 rounded-lg text-xl">
+          <img src="images/dash.png" alt="Home" class="w-8 h-8"/><span>Dashboard</span>
+        </a>
+        <a href="tree-registration.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+          <img src="images/treee.png" alt="Tree Registration" class="w-8 h-8"/><span>Tree Registration</span>
+        </a>
+        <a href="chainsaw-registration.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+          <img src="images/chain.png" alt="Chainsaw Registration" class="w-8 h-8"/><span>Chainsaw Registration</span>
+        </a>
+        <a href="tree-cutting-permit.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+          <img src="images/cutting permit.png" alt="Tree Cutting Permit" class="w-8 h-8"/><span>Tree Cutting Permit</span>
+        </a>
+        <a href="upload-requirements.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+          <img src="images/upload.png" alt="Upload Requirements" class="w-8 h-8"/><span>Upload Requirements</span>
+        </a>
+        <a href="permit-status.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+          <img src="images/status.png" alt="Permit Status" class="w-8 h-8"/><span>Permit Status</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-12 overflow-y-auto relative">
+      <div class="absolute top-4 right-4 flex space-x-6">
+        <!-- Notification and Settings moved to the top-right -->
+        <a href="notification.html" class="flex items-center space-x-3 hover:text-green-800 text-xl px-3 py-2 rounded-lg hover:bg-white">
+          <img src="images/notif.png" alt="Notification" class="w-8 h-8"/><span></span>
+        </a>
+        <a href="settings.html" class="flex items-center space-x-3 hover:text-green-800 text-xl px-3 py-2 rounded-lg hover:bg-white">
+          <img src="images/settings.png" alt="Settings" class="w-8 h-8"/><span></span>
+        </a>
+      </div>
+      
+      <h1 id="userWelcome" class="text-4xl font-bold mb-3"></h1>
+      <p class="text-gray-700 text-xl mb-10">What would you like to do today?</p>
+
+      <!-- Box Grid with Larger Boxes and 3-inch Spacing -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 max-w-full sm:max-w-4xl md:max-w-5xl mx-auto">
+        <!-- Box 1: Register a Tree -->
+        <a href="tree-registration.html" class="bg-green-500 hover:bg-green-600 text-white p-10 rounded-2xl shadow-lg flex items-center justify-between text-2xl h-56">
+          <div>
+            <h2 class="font-bold mb-2">Register a Tree</h2>
+            <p class="text-lg">Record new trees</p>
+          </div>
+          <img src="images/tree.png" alt="Tree Registration" class="w-12 h-12"/>
+        </a>
+
+        <!-- Box 2: Chainsaw Registration -->
+        <a href="chainsaw-registration.html" class="bg-blue-400 hover:bg-blue-500 text-white p-10 rounded-2xl shadow-lg flex items-center justify-between text-2xl h-56">
+          <div>
+            <h2 class="font-bold mb-2">Chainsaw Registration</h2>
+            <p class="text-lg">Add a chainsaw</p>
+          </div>
+          <img src="images/Chainsaw.png" alt="Chainsaw Registration" class="w-12 h-12"/>
+        </a>
+
+        <!-- Box 3: Tree Cutting Permit -->
+        <a href="tree-cutting-permit.html" class="bg-red-400 hover:bg-red-500 text-white p-10 rounded-2xl shadow-lg flex items-center justify-between text-2xl h-56">
+          <div>
+            <h2 class="font-bold mb-2">Apply for Tree Cutting Permit</h2>
+            <p class="text-lg">Request a permit for cutting trees</p>
+          </div>
+          <img src="images/cutting.png" alt="Tree Cutting Permit" class="w-12 h-12"/>
+        </a>
+
+        <!-- Box 4: Upload Requirements -->
+        <a href="upload-requirements.html" class="bg-gray-300 hover:bg-gray-400 text-white p-10 rounded-2xl shadow-lg flex items-center justify-between text-2xl h-56">
+          <div>
+            <h2 class="font-bold mb-2">Upload Requirements</h2>
+            <p class="text-lg">Submit documents</p>
+          </div>
+          <img src="images/requirements.png" alt="Upload Requirements" class="w-12 h-12"/>
+        </a>
+
+        <!-- Box 5: View Permits -->
+        <a href="permit-status.html" class="bg-orange-300 hover:bg-orange-400 text-white p-10 rounded-2xl shadow-lg flex items-center justify-between text-2xl h-56">
+          <div>
+            <h2 class="font-bold mb-2">View Permits</h2>
+            <p class="text-lg">Check your permit status</p>
+          </div>
+          <img src="images/permit.png" alt="Permit Status" class="w-12 h-12"/>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (loggedInUser) {
+      document.getElementById("userWelcome").textContent = `Welcome, ${loggedInUser}!`;
+    } else {
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

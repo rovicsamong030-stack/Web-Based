@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notifications - Forest Monitoring System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans h-screen flex flex-col">
+
+  <!-- Back Button -->
+  <a href="index.html" class="absolute top-4 left-4 text-xl text-green-600 z-10">
+    <span class="font-bold">←</span> Back
+  </a>
+
+  <!-- Top-right Notification & Settings Links -->
+  <div class="absolute top-4 right-4 flex space-x-6 z-10">
+    <a href="notification.html" class="flex items-center space-x-3 hover:text-green-800 text-xl px-3 py-2 rounded-lg hover:bg-white">
+      <img src="images/notif.png" alt="Notification" class="w-8 h-8"/>
+      <span id="notificationCount" class="ml-2 bg-red-500 text-white text-xs rounded-full px-2 py-1">0</span> <!-- Default to 0 -->
+    </a>
+    <a href="settings.html" class="flex items-center space-x-3 hover:text-green-800 text-xl px-3 py-2 rounded-lg hover:bg-white">
+      <img src="images/settings.png" alt="Settings" class="w-8 h-8"/>
+    </a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 md:p-12 overflow-y-auto mt-16"> <!-- Centered content with responsive padding -->
+    <h2 class="text-3xl font-bold mb-6">Notifications</h2>
+
+    <div id="notificationList" class="space-y-4">
+      <!-- Notifications will be inserted here if approved -->
+    </div>
+  </main>
+
+  <script>
+    const notificationList = document.getElementById("notificationList");
+    const notificationCount = document.getElementById("notificationCount");
+
+    // Clear any fake notifications on page load
+    localStorage.setItem("userNotifications", JSON.stringify([]));
+
+    // Retrieve the existing notifications from localStorage
+    let notifications = JSON.parse(localStorage.getItem("userNotifications")) || [];
+
+    // Function to show notifications
+    function showNotifications() {
+      notificationCount.textContent = notifications.length; // Update the notification count
+      notificationList.innerHTML = ''; // Clear any existing notifications
+
+      notifications.forEach((notif) => {
+        const div = document.createElement("div");
+        div.className = "bg-white p-4 rounded-lg shadow flex items-start space-x-4";
+        div.innerHTML = `
+          <div class="text-green-600 text-2xl">🔔</div>
+          <div>
+            <p class="text-gray-700">${notif}</p>
+            <p class="text-sm text-gray-400">Just now</p>
+          </div>
+        `;
+        notificationList.appendChild(div);
+      });
+    }
+
+    // Handle update actions (like nickname change, etc.)
+    function handleSettingUpdate(settingType, newValue) {
+      let notificationMessage = "";
+
+      // Trigger a specific notification based on the setting updated
+      if (settingType === "nickname") {
+        notificationMessage = `🎉 Your nickname has been successfully updated to "${newValue}".`;
+      } else if (settingType === "password") {
+        notificationMessage = "🔐 Your password has been successfully updated.";
+      }
+
+      // Only add the notification if it's new (to avoid duplicates)
+      if (!notifications.includes(notificationMessage)) {
+        notifications.push(notificationMessage);
+        localStorage.setItem("userNotifications", JSON.stringify(notifications));
+      }
+
+      // Refresh the notifications after the update
+      showNotifications();
+    }
+
+    // Example: Simulate an approval notification (this should be triggered by admin approval logic)
+    function handleApproval() {
+      // Only show this notification once when approved
+      if (!notifications.includes("🌳 Your tree cutting permit request has been approved.")) {
+        notifications.push("🌳 Your tree cutting permit request has been approved.");
+        localStorage.setItem("userNotifications", JSON.stringify(notifications));
+      }
+
+      showNotifications();  // Show the updated notifications
+    }
+
+    // Initialize the notifications display on page load
+    showNotifications();
+
+    // Simulate actions (you should call these functions when actual actions are made)
+    // Example: If you change your nickname, you can trigger this:
+    // handleSettingUpdate("nickname", "JohnDoe123");
+
+    // Example: If admin approves your application:
+    // handleApproval();
+  </script>
+</body>
+</html>

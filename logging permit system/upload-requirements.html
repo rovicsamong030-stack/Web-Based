@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Requirements - Forest Monitoring System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-72 bg-green-100 p-6 flex flex-col space-y-6 md:w-1/4 lg:w-1/5">
+    <div class="flex items-center space-x-2 mb-10">
+      <img src="images/img2.jpeg" alt="Logo" class="w-14 h-14 mr-3 rounded-full border-2 border-white shadow-md">
+      <h1 class="text-sm font-bold leading-tight">WEB-BASED FOREST MONITORING AND PERMITTING SYSTEM</h1>
+    </div>
+
+    <nav class="flex flex-col space-y-3 text-lg p-2">
+      <a href="index.html" class="flex items-center space-x-3 hover:text-green-800 text-xl p-3 rounded-lg">
+        <img src="images/dash.png" alt="Dashboard" class="w-8 h-8"/><span>Dashboard</span>
+      </a>
+      <a href="tree-registration.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/treee.png" alt="Tree Registration" class="w-8 h-8"/><span>Tree Registration</span>
+      </a>
+      <a href="chainsaw-registration.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/chain.png" alt="Chainsaw Registration" class="w-8 h-8"/><span>Chainsaw Registration</span>
+      </a>
+      <a href="tree-cutting-permit.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/cutting permit.png" alt="Tree Cutting Permit" class="w-8 h-8"/><span>Tree Cutting Permit</span>
+      </a>
+      <a href="upload-requirements.html" class="flex items-center space-x-3 text-green-900 font-bold bg-white text-xl px-3 py-2 rounded-lg">
+        <img src="images/upload.png" alt="Upload Requirements" class="w-8 h-8"/><span>Upload Requirements</span>
+      </a>
+      <a href="permit-status.html" class="flex items-center space-x-3 hover:text-green-800 px-3 py-2 text-xl rounded-lg hover:bg-white">
+        <img src="images/status.png" alt="Permit Status" class="w-8 h-8"/><span>Permit Status</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 sm:p-12 overflow-y-auto bg-gray-50">
+    <h2 class="text-3xl font-bold mb-6">Upload Requirements</h2>
+
+    <form id="uploadForm" class="bg-white p-6 rounded-lg shadow-md max-w-3xl mx-auto space-y-6">
+      <div>
+        <label class="block font-medium mb-1">Document Type</label>
+        <select id="docType" required class="w-full border border-gray-300 rounded px-4 py-2">
+          <option value="">Select document type</option>
+          <option value="Valid ID">Valid ID</option>
+          <option value="Barangay Certificate">Barangay Certificate</option>
+          <option value="Land Ownership">Land Ownership</option>
+          <option value="Chainsaw Permit">Chainsaw Permit</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">Upload File</label>
+        <input type="file" id="docFile" accept=".pdf,.jpg,.jpeg,.png" required class="w-full border border-gray-300 rounded px-4 py-2" />
+      </div>
+
+      <div id="uploadedFileName" class="text-sm text-gray-500 hidden"></div>
+
+      <div class="text-right">
+        <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+          Upload
+        </button>
+      </div>
+
+      <div id="uploadMessage" class="text-green-600 text-sm font-semibold hidden mt-4">
+        ✅ Document uploaded successfully!
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const uploadForm = document.getElementById("uploadForm");
+    const uploadMessage = document.getElementById("uploadMessage");
+    const fileNameDisplay = document.getElementById("uploadedFileName");
+
+    uploadForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const docType = document.getElementById("docType").value;
+      const docFile = document.getElementById("docFile").files[0];
+
+      if (!docType || !docFile) {
+        alert("Please select a document type and upload a file.");
+        return;
+      }
+
+      // Simulate upload (you can integrate PHP or Firebase here)
+      fileNameDisplay.textContent = `📎 Uploaded: ${docFile.name}`;
+      fileNameDisplay.classList.remove("hidden");
+
+      uploadMessage.classList.remove("hidden");
+
+      setTimeout(() => {
+        uploadMessage.classList.add("hidden");
+      }, 3000);
+
+      // Reset form (optional)
+      // uploadForm.reset();
+    });
+  </script>
+</body>
+</html>
