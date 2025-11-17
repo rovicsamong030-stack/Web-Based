@@ -1,0 +1,307 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENR Monitoring & Permit Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KyZXEJAtA5+zVpX8pP7e1CZZcn6a1q5Zs5Jua/7tT5dBxt0f3G9u5BxXv6F7BvYQ" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F7F7F7;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #E6F9F2;
+            color: #333;
+            height: 100vh;
+            position: fixed;
+            width: 250px;
+            padding-top: 30px;
+            padding-left: 20px;
+            transition: all 0.3s ease;
+            left: 0;
+        }
+
+        .sidebar .nav-item {
+            padding: 30px 0;
+            list-style: none;
+        }
+
+        .sidebar .nav-link {
+            color: #333;
+            font-size: 20px; /* Increased font size */
+            padding-left: 30px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Hover effect with bounce */
+        .sidebar .nav-link:hover {
+            background-color: #FFFFFF;
+            color: #006F3D;
+            border-radius: 5px;
+            transform: translateX(10px);
+        }
+
+        .sidebar img {
+            width: 30px;
+            height: 30px;
+            margin-right: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #ffffff;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .header img {
+            width: 50px;
+            margin-right: 15px;
+        }
+
+        .header h1 {
+            font-size: 26px; /* Increased header font size */
+            color: #006F3D;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-align: left;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            padding-top: 50px;
+            padding-right: 40px;
+        }
+
+        h2 {
+            font-size: 32px; /* Increased the size of h2 */
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .table th, .table td {
+            text-align: center;
+            vertical-align: middle;
+            padding: 30px 60px; /* Increased padding to fill space */
+        }
+
+        .status-badge {
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .btn-status {
+            width: 120px; /* Increased button width */
+            padding: 10px;
+            font-size: 18px; /* Increased font size */
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .table {
+            margin-top: 30px;
+            width: 100%; /* Ensure table occupies full width */
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #f9f9f9;
+        }
+
+        .badge {
+            font-size: 18px; /* Increased font size for badges */
+            font-weight: 600;
+        }
+
+        .table-container {
+            margin-top: 30px;
+        }
+
+        .main-content > h2,
+        .table-container {
+            margin-bottom: 30px;
+        }
+
+        /* Adding spacing between rows */
+        .table td, .table th {
+            padding: 30px; /* 2-inch padding */
+        }
+
+        /* For the logo and title alignment */
+        .logo-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-title h1 {
+            font-size: 26px;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-title">
+            <img src="denr logo.png" alt="Logo">
+            <h1>WEB BASED FOREST MONITORING AND PERMITTING SYSTEM</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <img src="dash.png" alt="Dashboard Icon">
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="permit_application.html" class="nav-link">
+                        <img src="permit.png" alt="Permit Icon">
+                        Permit Application
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="forest_monitoring.html" class="nav-link">
+                        <img src="monitoring.png" alt="Forest Icon">
+                        Forest Monitoring
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="user_management.html" class="nav-link">
+                        <img src="user.png" alt="User Icon">
+                        User Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="notification.html" class="nav-link">
+                        <img src="notification.png" alt="Notification Icon">
+                        Notification
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="report.html" class="nav-link">
+                        <img src="report.png" alt="Report Icon">
+                        Report
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="setting.html" class="nav-link">
+                        <img src="settings.png" alt="Settings Icon">
+                        Settings
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 main-content">
+            <h2>DENR Monitoring & Permit Dashboard</h2>
+
+            <div class="table-container">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Applicant Name</th>
+                            <th>Application Type</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr id="row1">
+                            <td contenteditable="true">Juan Dela Cruz</td>
+                            <td contenteditable="true">Tree Cutting Permit</td>
+                            <td contenteditable="true">Culaba</td>
+                            <td><span class="badge bg-success status-badge" id="status1">Approved</span></td>
+                            <td>
+                                <button class="btn btn-success btn-status" onclick="updateStatus(1, 'Approved')">Approve</button>
+                                <button class="btn btn-danger btn-status" onclick="updateStatus(1, 'Rejected')">Reject</button>
+                                <button class="btn btn-danger btn-status" onclick="deleteEntry(1)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr id="row2">
+                            <td contenteditable="true">Maria Santos</td>
+                            <td contenteditable="true">Chainsaw Registration</td>
+                            <td contenteditable="true">Naval</td>
+                            <td><span class="badge bg-warning status-badge" id="status2">Pending</span></td>
+                            <td>
+                                <button class="btn btn-success btn-status" onclick="updateStatus(2, 'Approved')">Approve</button>
+                                <button class="btn btn-danger btn-status" onclick="updateStatus(2, 'Rejected')">Reject</button>
+                                <button class="btn btn-danger btn-status" onclick="deleteEntry(2)">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus(rowId, status) {
+            const statusElement = document.getElementById('status' + rowId);
+            statusElement.innerText = status;
+
+            if (status === 'Approved') {
+                statusElement.classList.remove('bg-warning', 'bg-danger');
+                statusElement.classList.add('bg-success');
+            } else if (status === 'Rejected') {
+                statusElement.classList.remove('bg-warning', 'bg-success');
+                statusElement.classList.add('bg-danger');
+            } else {
+                statusElement.classList.remove('bg-success', 'bg-danger');
+                statusElement.classList.add('bg-warning');
+            }
+        }
+
+        function deleteEntry(rowId) {
+            var row = document.getElementById("row" + rowId);
+            row.remove();
+        }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-7p4fzZC0mZZq1HfuQsHjPYXz9lMwJg1GzYZgg8b8JWZ2p80HqaFuZ9oG0RykmVoB" crossorigin="anonymous"></script>
+</body>
+</html>

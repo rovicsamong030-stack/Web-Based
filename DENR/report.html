@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .container {
+            margin-top: 30px;
+        }
+        .section-title {
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        .card {
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+        .card-body {
+            background-color: #f1f1f1;
+        }
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .button-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            border-radius: 5px;
+        }
+        .chart-container {
+            margin-top: 30px;
+        }
+        .export-options {
+            margin-top: 20px;
+        }
+        .export-options div {
+            margin-bottom: 15px;
+        }
+        .export-options button {
+            width: 100%;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Back Button -->
+    <div class="d-flex justify-content-start mb-3">
+        <button class="btn btn-secondary" onclick="window.history.back();">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <h2 class="text-center">User Management Report</h2>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">Action was successful!</div>
+
+    <!-- User Statistics Section -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Total Users</div>
+                <div class="card-body" id="totalUsers">Loading...</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Active Users</div>
+                <div class="card-body" id="activeUsers">Loading...</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Inactive Users</div>
+                <div class="card-body" id="inactiveUsers">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Data Visualization -->
+    <div class="chart-container">
+        <h4 class="section-title">Active vs Inactive Users</h4>
+        <canvas id="userChart"></canvas>
+    </div>
+
+    <!-- Recent User Activity Section -->
+    <div class="section-title">
+        <h4>Recent User Activity</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="activityLog">
+                <!-- Dynamically inserted activity logs will go here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Export Options Section -->
+    <div class="section-title">
+        <h4>Export Options</h4>
+        <div class="export-options">
+            <!-- CSV Export Option -->
+            <div>
+                <h5>CSV</h5>
+                <p>Export the data as a CSV file for analysis.</p>
+                <button class="btn btn-success" onclick="exportToCSV()">Export as CSV</button>
+            </div>
+
+            <!-- PDF Export Option -->
+            <div>
+                <h5>PDF</h5>
+                <p>Export the data as a PDF report for printing.</p>
+                <button class="btn btn-danger" onclick="exportToPDF()">Export as PDF</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sample data for user statistics and activity
+    const users = [
+        { name: "Juan Dela Cruz", status: "active", action: "Added" },
+        { name: "Maria Clara", status: "inactive", action: "Updated" },
+        { name: "Pedro Penduko", status: "active", action: "Added" }
+    ];
+
+    // Get total, active, and inactive users
+    const totalUsers = users.length;
+    const activeUsers = users.filter(user => user.status === "active").length;
+    const inactiveUsers = users.filter(user => user.status === "inactive").length;
+
+    // Set statistics in the page
+    document.getElementById("totalUsers").textContent = totalUsers;
+    document.getElementById("activeUsers").textContent = activeUsers;
+    document.getElementById("inactiveUsers").textContent = inactiveUsers;
+
+    // Display recent user activity in a table
+    const activityLog = document.getElementById("activityLog");
+    users.forEach(user => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${user.name}</td>
+            <td>${user.status}</td>
+            <td>${user.action}</td>
+        `;
+        activityLog.appendChild(row);
+    });
+
+    // Chart.js Visualization for Active vs Inactive Users
+    const ctx = document.getElementById('userChart').getContext('2d');
+    const userChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Active Users', 'Inactive Users'],
+            datasets: [{
+                label: 'User Status',
+                data: [activeUsers, inactiveUsers],
+                backgroundColor: ['#66cc66', '#ffcc00'],
+            }]
+        }
+    });
+
+    // Export to CSV function
+    function exportToCSV() {
+        let csvContent = "Name, Status, Action\n";
+        users.forEach(user => {
+            csvContent += `${user.name}, ${user.status}, ${user.action}\n`;
+        });
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "user_report.csv";
+        link.click();
+    }
+
+    // Export to PDF function
+    function exportToPDF() {
+        const doc = new jsPDF();
+        doc.text("User Management Report", 20, 20);
+        doc.text(`Total Users: ${totalUsers}`, 20, 30);
+        doc.text(`Active Users: ${activeUsers}`, 20, 40);
+        doc.text(`Inactive Users: ${inactiveUsers}`, 20, 50);
+        doc.save("user_report.pdf");
+    }
+
+    // Show success message after data is loaded
+    setTimeout(function() {
+        document.getElementById("successMessage").textContent = "Report Loaded Successfully!";
+        document.getElementById("successMessage").style.display = "block";
+        setTimeout(function() {
+            document.getElementById("successMessage").style.display = "none";
+        }, 3000);
+    }, 500);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
